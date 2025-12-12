@@ -1,2 +1,7 @@
 # qr-code-reader
-A basic qr code reader
+
+## Run
+
+```bash
+docker compose up -d
+```

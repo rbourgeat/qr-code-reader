@@ -1,0 +1,9 @@
+services:
+  qr-reader:
+    build: .
+    image: qr-code-reader:latest
+    container_name: qr-reader-app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
