@@ -1,8 +1,8 @@
 services:
-  qr-reader:
+  qr-decoder:
     build: .
-    image: qr-code-reader:latest
-    container_name: qr-reader-app
+    image: qr-decoder:latest
+    container_name: qr-decoder
     ports:
       - "5000:5000"
     environment:

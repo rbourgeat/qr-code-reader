@@ -127,8 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const formData = new FormData();
         formData.append('file', currentFile);
 
+        const apiUrl = scanBtn.getAttribute('data-api-url'); 
+
         try {
-            const response = await fetch('/scan', {
+            const response = await fetch(apiUrl, {
                 method: 'POST',
                 body: formData
             });

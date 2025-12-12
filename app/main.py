@@ -1,9 +1,27 @@
+import os
 from flask import Flask, render_template, request, jsonify
 from pyzbar.pyzbar import decode
 from PIL import Image
 import io
 
 app = Flask(__name__)
+
+class ReverseProxyPrefixFix:
+    def __init__(self, app, prefix=''):
+        self.app = app
+        self.prefix = prefix
+
+    def __call__(self, environ, start_response):
+        if self.prefix:
+            environ['SCRIPT_NAME'] = self.prefix
+            path_info = environ.get('PATH_INFO', '')
+            if path_info.startswith(self.prefix):
+                environ['PATH_INFO'] = path_info[len(self.prefix):]
+        return self.app(environ, start_response)
+
+url_prefix = os.environ.get('URL_PREFIX', '')
+if url_prefix:
+    app.wsgi_app = ReverseProxyPrefixFix(app.wsgi_app, url_prefix)
 
 @app.route('/')
 def index():
@@ -20,7 +38,6 @@ def scan_qr():
 
     try:
         image = Image.open(io.BytesIO(file.read()))
-        
         decoded_objects = decode(image)
         
         if not decoded_objects:
